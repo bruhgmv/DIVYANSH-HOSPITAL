@@ -39,26 +39,20 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-lg font-display font-bold tracking-tight text-[#0A2540] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066CC] rounded-sm"
+          className="group flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066CC] rounded-md"
         >
-          <motion.svg
-            aria-hidden="true"
-            className="w-7 h-7 shrink-0"
-            viewBox="0 0 28 28"
-            fill="none"
-            whileHover={{ rotate: 90 }}
-            transition={{ duration: 0.3, ease: SETTLE_EASE }}
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.2, ease: SETTLE_EASE }}
+            className="bg-white rounded-md p-0.5 shadow-xs"
           >
-            <rect width="28" height="28" rx="7" fill="#0066CC" />
-            <path d="M19 0H28V9L19 0Z" fill="#10B981" />
-            <path
-              d="M14 7V21M7 14H21"
-              stroke="#FFFFFF"
-              strokeWidth="2.5"
-              strokeLinecap="round"
+            <img
+              src="/assets/aistudio/Divyaansh_Hospital_Logo_53cebec5.png"
+              alt="Divyaansh Hospital logo"
+              className="h-11 sm:h-12 w-auto object-contain block"
             />
-          </motion.svg>
-          Diyvyansh Hospital
+          </motion.div>
+          <span className="sr-only">Diyvyansh Hospital</span>
         </a>
 
         <nav

@@ -10,19 +10,14 @@ export function Footer() {
           <div className="md:col-span-5 space-y-3">
             <a
               href="#top"
-              className="inline-flex items-center gap-2.5 font-display text-lg font-bold text-white"
+              className="inline-flex items-center rounded-lg bg-white p-1.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5EEAD4]"
             >
-              <svg aria-hidden="true" className="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none">
-                <rect width="28" height="28" rx="7" fill="#0066CC" />
-                <path d="M19 0H28V9L19 0Z" fill="#10B981" />
-                <path
-                  d="M14 7V21M7 14H21"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>{HOSPITAL_INFO.name}</span>
+              <img
+                src="/assets/aistudio/Divyaansh_Hospital_Logo_53cebec5.png"
+                alt="Divyaansh Hospital logo"
+                className="h-12 sm:h-14 w-auto object-contain block"
+              />
+              <span className="sr-only">{HOSPITAL_INFO.name}</span>
             </a>
 
             <p className="text-base text-[#CBD5E1] max-w-sm leading-relaxed">

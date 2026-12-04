@@ -8,9 +8,9 @@
   "theme_color": "#0066CC",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/assets/aistudio/Divyaansh_Hospital_Logo_53cebec5.png",
+      "sizes": "1536x1024",
+      "type": "image/png"
     }
   ]
 }
