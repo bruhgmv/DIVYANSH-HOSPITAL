@@ -31,7 +31,7 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
 
   if (/(emergency|ambulance|urgent|accident|24\/7|24x7|night|midnight|trauma)/.test(q)) {
     return {
-      text: `Diyvyansh Hospital emergency services and our in-house pharmacy remain open 24 hours a day. For urgent assistance, call ${HOSPITAL_INFO.emergencyPhone} immediately while coming to Dammaiguda Road.`,
+      text: `Diyvyansh Hospital emergency services, emergency pharmacy, and our 24-hour lab remain open 24 hours a day. For urgent assistance, call ${HOSPITAL_INFO.emergencyPhone} immediately while coming to Dammaiguda Road.`,
       actionLabel: `Call ${HOSPITAL_INFO.emergencyPhone}`,
       actionType: 'phone',
     };
@@ -39,13 +39,58 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
 
   if (/(pharmacy|medicine|chemist|medical shop|tablet|drug)/.test(q)) {
     return {
-      text: `Yes, Diyvyansh Hospital has an in-house pharmacy that stays open 24 hours a day, 7 days a week for both emergency and outpatient prescriptions.`,
+      text: `Yes, Diyvyansh Hospital provides a 24/7 emergency pharmacy service for both emergency and outpatient prescriptions.`,
+    };
+  }
+
+  if (/(lab|laboratory|blood|test|checkup|health check|diagnostic|pathology)/.test(q)) {
+    return {
+      text: `Yes, Diyvyansh Hospital has a 24-hour laboratory on site and provides all health checkups alongside 2D Echo and TMT cardiac testing.`,
+      actionLabel: 'Book Checkup / OPD',
+      actionType: 'booking',
+      departmentParam: 'Cardiology & 2D Echo / TMT',
+    };
+  }
+
+  if (/(cardio|heart|echo|2d echo|tmt|treadmill|chest)/.test(q)) {
+    return {
+      text: `Cardiology services, 2D Echo, and TMT diagnostics are available at Diyvyansh Hospital, supported by our 24-hour lab and emergency desk.`,
+      actionLabel: 'Book Cardiology OPD',
+      actionType: 'booking',
+      departmentParam: 'Cardiology & 2D Echo / TMT',
+    };
+  }
+
+  if (/(kidney|stone|prostate|urolog|laser)/.test(q)) {
+    return {
+      text: `Yes, kidney stone operations and laser prostate surgery are performed at Diyvyansh Hospital using minimal-access techniques in our fully equipped operation theater.`,
+      actionLabel: 'Book Urology OPD',
+      actionType: 'booking',
+      departmentParam: 'Urology (Kidney Stone & Prostate)',
+    };
+  }
+
+  if (/(infert|fertil|ivf|conceiv|couple|sperm|ovul)/.test(q)) {
+    return {
+      text: `Male and female infertility evaluation is available at Diyvyansh Hospital, supported by gynecology care and our 24-hour laboratory.`,
+      actionLabel: 'Book Fertility Evaluation',
+      actionType: 'booking',
+      departmentParam: 'Infertility Evaluation',
+    };
+  }
+
+  if (/(epidural|back|spine|knee|intra-articular|shoulder|frozen|joint|ortho|bone|fracture)/.test(q)) {
+    return {
+      text: `Our Orthopaedics, Joint & Pain Care team provides joint replacements, epidural steroid injections for severe back pain, intra-articular injections for knee pains, and frozen shoulder treatment.`,
+      actionLabel: 'Book Orthopaedics OPD',
+      actionType: 'booking',
+      departmentParam: 'Orthopaedics, Joint & Pain Care',
     };
   }
 
   if (/(timing|time|hours|open|opd|when|schedule|sunday|weekend)/.test(q)) {
     return {
-      text: `Emergency and Pharmacy services are open 24 hours daily. Outpatient (OPD) consultations generally operate from ${HOSPITAL_INFO.opdHours}. Please call ${HOSPITAL_INFO.emergencyPhone} to confirm specific specialist timings.`,
+      text: `Emergency, Pharmacy, and Lab services are open 24 hours daily. Outpatient (OPD) consultations generally run from ${HOSPITAL_INFO.opdHours}. Call ${HOSPITAL_INFO.emergencyPhone} to confirm specialist timings.`,
       actionLabel: 'Request OPD Slot',
       actionType: 'booking',
     };
@@ -84,36 +129,27 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
     };
   }
 
-  if (/(ortho|bone|joint|fracture|knee|hip|replacement)/.test(q)) {
+  if (/(gyn|women|hysterectomy|uterus|lady)/.test(q)) {
     return {
-      text: `Our Orthopaedics & Joint Replacements department handles bone, joint, and injury consultations during OPD hours (${HOSPITAL_INFO.opdHours}), with 24/7 emergency support for acute injuries.`,
-      actionLabel: 'Book Orthopaedics OPD',
-      actionType: 'booking',
-      departmentParam: 'Orthopaedics & Joint Replacements',
-    };
-  }
-
-  if (/(gyn|women|pregnancy|maternity|lady|obstetric)/.test(q)) {
-    return {
-      text: `Our Gynecology department offers women’s health consultations and clinical follow-ups. Call ${HOSPITAL_INFO.emergencyPhone} or submit an OPD request to confirm consultant timings.`,
+      text: `Our Gynecology & Fertility department offers women’s health consultations, abdominal hysterectomy, and male & female infertility evaluation. Call ${HOSPITAL_INFO.emergencyPhone} or submit an OPD request.`,
       actionLabel: 'Book Gynecology OPD',
       actionType: 'booking',
       departmentParam: 'Gynecology',
     };
   }
 
-  if (/(surgery|surgical|operation|proctology|piles|fissure|fistula)/.test(q)) {
+  if (/(laparoscop|minimal|hernia|hydrocele|piles|fissure|abscess|operation theater|ot|surgery|surgical|proctology)/.test(q)) {
     return {
-      text: `Diyvyansh Hospital provides General Surgery and Proctology evaluations and surgical care, with cashless hospitalization support for eligible insurance plans.`,
+      text: `Diyvyansh Hospital has a fully equipped operation theater where all operations are done with minimal access, including laparoscopic surgery, hernia, hydrocele, piles, fissure, abdominal hysterectomy, and limb abscess procedures.`,
       actionLabel: 'Book Surgery OPD',
       actionType: 'booking',
-      departmentParam: 'General Surgery & Proctology',
+      departmentParam: 'General & Laparoscopic Surgery',
     };
   }
 
   if (/(gastro|stomach|acidity|digest|liver|general medicine|fever)/.test(q)) {
     return {
-      text: `Gastroenterology & General Practice consultations are available daily during OPD hours (${HOSPITAL_INFO.opdHours}).`,
+      text: `Gastroenterology & General Practice consultations and health checkups are available daily during OPD hours (${HOSPITAL_INFO.opdHours}).`,
       actionLabel: 'Book Medicine OPD',
       actionType: 'booking',
       departmentParam: 'Gastroenterology & General Practice',
@@ -131,7 +167,7 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
 
   if (/(specialt|department|service|treatment|what do you|facility|facilities)/.test(q)) {
     return {
-      text: `Diyvyansh Hospital covers Orthopaedics & Joint Replacements, Pediatrics, Gynecology, Gastroenterology, General Surgery, ENT, and Proctology, alongside 24/7 Emergency care and a 24-hour Pharmacy.`,
+      text: `Verified services include laparoscopic & minimal-access surgery, kidney stone operations, laser prostate surgery, cardiology (2D Echo/TMT), pain injections (back/knee) & frozen shoulder care, infertility evaluation, pediatrics, gynecology, ENT, health checkups, fully equipped OT, 24-hour lab, and 24/7 emergency pharmacy.`,
       actionLabel: 'Request Appointment',
       actionType: 'booking',
     };
@@ -139,7 +175,7 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
 
   if (/(book|appointment|slot|token|visit|consult)/.test(q)) {
     return {
-      text: `You can prepare an OPD appointment request right here and confirm your token by calling ${HOSPITAL_INFO.emergencyPhone}.`,
+      text: `You can prepare an OPD appointment request right here and send it via WhatsApp or confirm by calling ${HOSPITAL_INFO.emergencyPhone}.`,
       actionLabel: 'Open Appointment Form',
       actionType: 'booking',
     };
@@ -147,14 +183,14 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
 
   if (/(price|cost|fee|charge|tariff|rate|bill)/.test(q)) {
     return {
-      text: `Consultation and treatment fees depend on the department and specific procedure. Please call ${HOSPITAL_INFO.emergencyPhone} directly for current reception fee details or insurance cashless guidance.`,
+      text: `Consultation and procedure fees depend on the department and specific procedure. Please call ${HOSPITAL_INFO.emergencyPhone} directly for current reception fee details or insurance cashless guidance.`,
       actionLabel: `Call ${HOSPITAL_INFO.emergencyPhone}`,
       actionType: 'phone',
     };
   }
 
   return {
-    text: `I can help with OPD timings, 24/7 emergency & pharmacy info, Dammaiguda address & Google Maps directions, Dr. D. Venugopal, specialties, cashless insurers (Bajaj Allianz, Aditya Birla, Chola MS, Go Digit), and appointment requests. Call ${HOSPITAL_INFO.emergencyPhone} for direct help.`,
+    text: `I can help with OPD timings, 24/7 emergency, lab & pharmacy info, Dammaiguda directions, Dr. D. Venugopal (MBBS, MD), laparoscopic & urology surgeries, cardiology (2D Echo/TMT), infertility evaluation, pain care, health checkups, and cashless insurers. Call ${HOSPITAL_INFO.emergencyPhone} for reception help.`,
     actionLabel: 'Open Appointment Form',
     actionType: 'booking',
   };

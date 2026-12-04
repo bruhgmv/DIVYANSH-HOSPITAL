@@ -3,8 +3,9 @@ import { Cross } from 'lucide-react';
 import { HOSPITAL_INFO } from '../data/hospitalData';
 
 const PRIMARY_ITEMS = [
-  '24/7 Emergency Support',
-  '24-Hour In-House Pharmacy',
+  '24/7 Emergency & Pharmacy Service',
+  '24 Hours Laboratory & All Health Checkups',
+  'Fully Equipped Operation Theater · Minimal-Access Surgery',
   `OPD Hours: ${HOSPITAL_INFO.opdHours}`,
   'Dr. D. Venugopal, MBBS, MD (Pediatrics & General Practice)',
   'Dammaiguda Road, Nagaram, Hyderabad 500083',
@@ -12,12 +13,12 @@ const PRIMARY_ITEMS = [
 ];
 
 const SECONDARY_ITEMS = [
-  'Orthopaedics & Joint Replacements',
-  'Pediatrics',
-  'Gynecology',
-  'Gastroenterology & General Practice',
-  'General Surgery & Proctology',
-  'ENT & 24/7 Emergency',
+  'Laparoscopic Surgery & Hernia, Hydrocele, Piles, Fissure',
+  'Kidney Stone Operations & Laser Prostate Surgery',
+  'Cardiology & 2D Echo / TMT',
+  'Male & Female Infertility Evaluation',
+  'Back Epidural Steroid, Knee Injections & Frozen Shoulder Care',
+  'Abdominal Hysterectomy & Limb Abscess',
   'Cashless Support: Bajaj Allianz, Aditya Birla, Chola MS, Go Digit',
 ];
 

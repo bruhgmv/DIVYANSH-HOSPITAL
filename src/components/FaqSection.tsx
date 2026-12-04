@@ -5,9 +5,9 @@ import { SETTLE_EASE, ScrollParallaxLayer } from './MotionPrimitives';
 
 const FAQ_ITEMS = [
   {
-    question: 'What are the emergency, pharmacy, and OPD timings at Diyvyansh Hospital?',
+    question: 'What are the emergency, pharmacy, lab, and OPD timings at Diyvyansh Hospital?',
     answer:
-      'Diyvyansh Hospital emergency services and the in-house pharmacy are open 24 hours a day. Outpatient (OPD) consultations generally run from 09:00 AM to 09:00 PM. You can call +91 98856 34512 to confirm specialist timings.',
+      'Diyvyansh Hospital emergency care, emergency pharmacy service, and the 24-hour laboratory are open round the clock. Outpatient (OPD) consultations generally run from 09:00 AM to 09:00 PM. Call +91 98856 34512 to confirm specialist timings.',
   },
   {
     question: 'Where is Diyvyansh Hospital located in Hyderabad?',
@@ -15,9 +15,9 @@ const FAQ_ITEMS = [
       'Diyvyansh Hospital is located at Door No. 1, MVR Arcade, Venkateshwara Nagar Colony, Dammaiguda Road, Nagaram, Keesara Mandal, Hyderabad, Telangana 500083, near Tarapuri Colony, Balaji Nagar, and Vivek Nagar.',
   },
   {
-    question: 'Which clinical specialties are available at Diyvyansh Hospital?',
+    question: 'Which clinical specialties, surgeries, and diagnostics are available?',
     answer:
-      'Specialties include Orthopaedics & Joint Replacements, Pediatrics, Gynecology, Gastroenterology & General Practice, General Surgery & Proctology, and ENT, supported by 24/7 emergency care and a 24-hour pharmacy.',
+      'Services include minimal-access laparoscopic surgery, fully equipped operation theater care, hernia, hydrocele, piles, fissure, abdominal hysterectomy, limb abscess, kidney stone operations, laser prostate surgery, cardiology (2D Echo / TMT), orthopaedics (back epidural steroid injections, intra-articular knee injections, frozen shoulder care), male and female infertility evaluation, pediatrics, gastroenterology, ENT, and all health checkups.',
   },
   {
     question: 'Does Diyvyansh Hospital offer cashless insurance support?',

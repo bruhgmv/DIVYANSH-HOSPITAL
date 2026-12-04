@@ -54,9 +54,10 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                 transition={{ duration: 0.55, delay: 0.08, ease: SETTLE_EASE }}
                 className="text-base sm:text-lg text-[#334155] leading-[1.65] max-w-[54ch] mb-7"
               >
-                Diyvyansh Hospital on Dammaiguda Road provides orthopaedics and joint replacements,
-                pediatrics, gynecology, gastroenterology, general surgery, ENT, proctology, and a
-                24-hour pharmacy.
+                Diyvyansh Hospital on Dammaiguda Road offers 24-hour emergency pharmacy and
+                laboratory services, laparoscopic &amp; minimal-access surgeries, cardiology (2D
+                Echo / TMT), orthopaedics, pediatrics, gynecology, infertility evaluation, ENT,
+                and all health checkups.
               </motion.p>
 
               <motion.div

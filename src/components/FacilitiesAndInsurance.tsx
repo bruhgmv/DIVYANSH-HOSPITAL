@@ -5,6 +5,7 @@ import {
   FACILITIES,
   HOSPITAL_INFO,
   INSURANCE_PARTNERS,
+  VERIFIED_FACILITY_GROUPS,
 } from '../data/hospitalData';
 import { ResilientImage, SETTLE_EASE, ScrollParallaxLayer } from './MotionPrimitives';
 
@@ -154,6 +155,45 @@ export function FacilitiesAndInsurance() {
                   </div>
                 </motion.div>
               ))}
+            </motion.div>
+
+            {/* Verified Clinical Procedures & Facility Directory */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.52, delay: 0.12, ease: SETTLE_EASE }}
+              className="rounded-2xl bg-[#102F4F]/95 border border-white/15 p-6 sm:p-8"
+            >
+              <div className="mb-6">
+                <p className="text-sm font-semibold text-[#5EEAD4] mb-1">
+                  Available On Site
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                  Minimal-Access Surgeries, Diagnostics &amp; Pain Care
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {VERIFIED_FACILITY_GROUPS.map((group) => (
+                  <div
+                    key={group.id}
+                    className="rounded-xl bg-[#0A2540]/80 border border-white/10 p-5"
+                  >
+                    <h4 className="font-display text-base font-bold text-[#5EEAD4] mb-3">
+                      {group.title}
+                    </h4>
+                    <ul className="space-y-2.5 text-sm sm:text-[15px] text-[#E2E8F0]">
+                      {group.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </div>
         </ScrollParallaxLayer>

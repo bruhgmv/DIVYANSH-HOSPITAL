@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Clock,
   HeartHandshake,
+  HeartPulse,
   PhoneCall,
   Scissors,
   Stethoscope,
@@ -24,9 +25,9 @@ type CategoryFilter = 'all' | 'surgical' | 'women-child' | 'medicine';
 
 const FILTER_TABS: { id: CategoryFilter; label: string }[] = [
   { id: 'all', label: 'All Specialties' },
-  { id: 'surgical', label: 'Surgical & Trauma' },
-  { id: 'women-child', label: 'Women & Child' },
-  { id: 'medicine', label: 'Medicine & ENT' },
+  { id: 'surgical', label: 'Surgical & Pain Care' },
+  { id: 'women-child', label: 'Women, Child & Fertility' },
+  { id: 'medicine', label: 'Cardiology, Medicine & ENT' },
 ];
 
 function getDepartmentIcon(id: string) {
@@ -36,9 +37,13 @@ function getDepartmentIcon(id: string) {
     case 'pediatrics':
       return Baby;
     case 'gynecology':
+    case 'infertility':
       return HeartHandshake;
     case 'general-surgery':
+    case 'urology':
       return Scissors;
+    case 'cardiology':
+      return HeartPulse;
     case 'gastroenterology':
       return Activity;
     default:
