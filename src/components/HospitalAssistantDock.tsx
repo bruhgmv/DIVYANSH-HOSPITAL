@@ -31,7 +31,7 @@ function resolveHospitalQuery(rawInput: string): Omit<ChatMessage, 'id' | 'sende
 
   if (/(emergency|ambulance|urgent|accident|24\/7|24x7|night|midnight|trauma)/.test(q)) {
     return {
-      text: `Diyvyansh Hospital emergency services, emergency pharmacy, and our 24-hour lab remain open 24 hours a day. For urgent assistance, call ${HOSPITAL_INFO.emergencyPhone} immediately while coming to Dammaiguda Road.`,
+      text: `Diyvyansh Hospital emergency services, emergency pharmacy, and our 24-hour lab remain open 24 hours a day. For urgent assistance, call ${HOSPITAL_INFO.emergencyPhone} immediately while coming to Dubai Building Opposite Line, Dammaiguda.`,
       actionLabel: `Call ${HOSPITAL_INFO.emergencyPhone}`,
       actionType: 'phone',
     };
@@ -245,7 +245,7 @@ export function HospitalAssistantDock({ onOpenBooking }: HospitalAssistantDockPr
   };
 
   return (
-    <div className="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2">
       {/* Compact Local Query Assistant Drawer */}
       <AnimatePresence>
         {isOpen && (
@@ -256,7 +256,7 @@ export function HospitalAssistantDock({ onOpenBooking }: HospitalAssistantDockPr
             transition={{ duration: 0.22, ease: SETTLE_EASE }}
             role="dialog"
             aria-label="Hospital Help Assistant"
-            className="w-[calc(100vw-2.5rem)] sm:w-[360px] origin-bottom-right bg-white border border-[#CBD5E1] rounded-2xl shadow-[0_14px_36px_rgba(10,37,64,0.16)] overflow-hidden flex flex-col max-h-[470px]"
+            className="w-[calc(100vw-1.5rem)] sm:w-[360px] origin-bottom-right bg-white border border-[#CBD5E1] rounded-2xl shadow-[0_14px_36px_rgba(10,37,64,0.16)] overflow-hidden flex flex-col max-h-[72dvh] sm:max-h-[470px]"
           >
             {/* Header */}
             <div className="px-4 py-3.5 bg-[#0A2540] text-white flex items-center justify-between gap-3">
@@ -343,13 +343,13 @@ export function HospitalAssistantDock({ onOpenBooking }: HospitalAssistantDockPr
             </div>
 
             {/* Quick Suggestion Chips */}
-            <div className="px-3 py-2 bg-white border-t border-[#E2E8F0] flex flex-wrap gap-1.5">
+            <div className="px-3 py-2 bg-white border-t border-[#E2E8F0] flex items-center sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar shrink-0">
               {QUICK_TOPICS.map((topic) => (
                 <button
                   key={topic}
                   type="button"
                   onClick={() => sendQuery(topic)}
-                  className="px-2.5 py-1 text-xs font-medium text-[#0A2540] bg-[#F0FDF9] hover:bg-[#CCFBF1] border border-[#D6ECE6] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-2.5 py-1.5 min-h-[32px] text-xs font-medium text-[#0A2540] bg-[#F0FDF9] hover:bg-[#CCFBF1] border border-[#D6ECE6] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {topic}
                 </button>
@@ -359,7 +359,7 @@ export function HospitalAssistantDock({ onOpenBooking }: HospitalAssistantDockPr
             {/* Input Form */}
             <form
               onSubmit={handleSubmit}
-              className="p-2.5 bg-white border-t border-[#E2E8F0] flex items-center gap-2"
+              className="p-2.5 bg-white border-t border-[#E2E8F0] flex items-center gap-2 shrink-0"
             >
               <label htmlFor="bot-query-input" className="sr-only">
                 Ask a question about Diyvyansh Hospital
@@ -369,13 +369,13 @@ export function HospitalAssistantDock({ onOpenBooking }: HospitalAssistantDockPr
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask timings, address, insurance..."
-                className="flex-1 px-3 py-2 text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0A2540] placeholder:text-[#64748B] focus:outline-none focus:border-[#0066CC]"
+                placeholder="Ask timings, lab, address..."
+                className="flex-1 min-w-0 px-3 py-2 text-base sm:text-sm bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0A2540] placeholder:text-[#64748B] focus:outline-none focus:border-[#0066CC]"
               />
               <button
                 type="submit"
                 aria-label="Send question"
-                className="w-9 h-9 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                className="w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
               </button>

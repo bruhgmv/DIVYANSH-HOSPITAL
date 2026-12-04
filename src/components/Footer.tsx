@@ -21,8 +21,9 @@ export function Footer() {
             </a>
 
             <p className="text-base text-[#CBD5E1] max-w-sm leading-relaxed">
-              Multi-specialty medical center on Dammaiguda Road, Hyderabad offering 24/7 emergency
-              care, round-the-clock pharmacy, and outpatient specialist consultations.
+              Multi-specialty medical center at Dubai Building Opposite Line, Dammaiguda, Hyderabad
+              offering 24/7 emergency care, round-the-clock pharmacy, 24-hour lab, and outpatient
+              specialist consultations.
             </p>
           </div>
 

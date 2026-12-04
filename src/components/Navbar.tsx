@@ -36,7 +36,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           : 'bg-[#EAF3FB]/90 border-b border-[#CBD5E1]/50'
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
         <a
           href="#top"
           className="group flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066CC] rounded-md"
@@ -49,7 +49,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             <img
               src="/assets/aistudio/Divyaansh_Hospital_Logo_53cebec5.png"
               alt="Divyaansh Hospital logo"
-              className="h-11 sm:h-12 w-auto object-contain block"
+              className="h-10 sm:h-12 w-auto object-contain block"
             />
           </motion.div>
           <span className="sr-only">Diyvyansh Hospital</span>
@@ -74,7 +74,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onOpenBooking()}
@@ -102,7 +102,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: SETTLE_EASE }}
-            className="md:hidden bg-white border-b border-[#E2E8F0] px-4 py-4"
+            className="md:hidden bg-white border-b border-[#E2E8F0] px-4 py-4 shadow-lg max-h-[82dvh] overflow-y-auto"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
@@ -110,18 +110,25 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-3 text-base font-medium text-[#0A2540] hover:bg-[#F0FDF9] hover:text-[#0066CC] rounded-lg transition-colors"
+                  className="px-3 py-3 min-h-[46px] flex items-center text-base font-medium text-[#0A2540] hover:bg-[#F0FDF9] hover:text-[#0066CC] rounded-lg transition-colors"
                 >
                   {item.label}
                 </a>
               ))}
+              <a
+                href="#faq"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-3 min-h-[46px] flex items-center text-base font-medium text-[#0A2540] hover:bg-[#F0FDF9] hover:text-[#0066CC] rounded-lg transition-colors"
+              >
+                Common Questions (FAQ)
+              </a>
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenBooking();
                 }}
-                className="mt-2 w-full py-3 px-4 text-base font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-lg transition-colors cursor-pointer"
+                className="mt-2 w-full py-3.5 px-4 min-h-[48px] text-base font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors cursor-pointer"
               >
                 Book Appointment
               </button>

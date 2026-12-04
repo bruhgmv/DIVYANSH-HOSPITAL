@@ -62,7 +62,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="never">
       <SmoothScrollProvider paused={bookingOpen}>
-        <div className="relative min-h-screen flex flex-col bg-[#EAF3FB] text-[#0A2540]">
+        <div className="relative min-h-screen flex flex-col bg-[#EAF3FB] text-[#0A2540] overflow-x-clip">
           <AmbientClinicalBackdrop />
           <ScrollProgressLine />
           <Navbar onOpenBooking={handleOpenBooking} />

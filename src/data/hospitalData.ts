@@ -45,10 +45,10 @@ export const HOSPITAL_INFO = {
   googleMapsEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=78.5915%2C17.4895%2C78.6045%2C17.4995&layer=mapnik&marker=17.4944092%2C78.5981327',
   coordinates: '17.4944° N, 78.5981° E',
-  addressLine1: 'Door No. 1, MVR Arcade, Venkateshwara Nagar Colony',
-  addressLine2: 'Dammaiguda Road, Nagaram, Keesara Mandal',
-  cityPin: 'Hyderabad, Telangana 500083',
-  landmark: 'Near Tarapuri Colony, Balaji Nagar & Vivek Nagar',
+  addressLine1: 'Dubai Building Opposite Line',
+  addressLine2: 'Dammaiguda, Keesara Mandal, Medchal-Malkajgiri Dist',
+  cityPin: 'Hyderabad - 500083',
+  landmark: 'Dammaiguda, Medchal-Malkajgiri Dist',
   emergencyPhone: '+91 98856 34512',
   emergencyPhoneHref: 'tel:+919885634512',
   whatsappDigits: '919885634512',
@@ -235,7 +235,7 @@ export const DOCTORS: Doctor[] = [
     opdSchedule: 'OPD 09:00 AM to 09:00 PM (Call +91 98856 34512 to confirm availability)',
     initials: 'DV',
     bio: 'Primary consulting physician (MBBS, MD) at Diyvyansh Hospital in Dammaiguda for pediatric consultations and general medical practice.',
-    image: '/assets/aistudio/Calm_Clinician_in_Modern_Clinic_f0d48c44.png',
+    image: '/assets/aistudio/Confident_Doctor_in_Modern_Clinic_7122db8e.png',
     imageAlt:
       'Dr. D. Venugopal, MBBS, MD, Paediatrician and General Practice consultant at Diyvyansh Hospital',
   },
@@ -312,7 +312,7 @@ export const FACILITIES = [
     id: 'emergency-support',
     title: '24/7 Emergency Support & Pharmacy',
     detail:
-      'Emergency medical care and emergency pharmacy services operate 24 hours daily at our Dammaiguda Road hospital.',
+      'Emergency medical care and emergency pharmacy services operate 24 hours daily at our hospital in Dammaiguda.',
     highlight: 'Open 24 Hours',
   },
   {

@@ -94,20 +94,20 @@ export function AppointmentModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 bg-[#06182B]/70 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#06182B]/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
+            exit={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.22, ease: SETTLE_EASE }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="booking-modal-heading"
             data-lenis-prevent
-            className="w-full max-w-lg bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-lg bg-white border border-[#CBD5E1] rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[90dvh] overflow-y-auto"
           >
             <div className="px-6 py-5 bg-[#EEF6FF] border-b border-[#E2E8F0] flex items-center justify-between gap-4">
               <div>

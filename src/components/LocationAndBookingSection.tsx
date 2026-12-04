@@ -66,24 +66,24 @@ export function LocationAndBookingSection() {
   };
 
   return (
-    <section id="location" className="py-20 lg:py-24 bg-transparent border-t border-[#E2E8F0]/80">
-      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={28}>
+    <section id="location" className="py-12 sm:py-16 lg:py-24 bg-transparent border-t border-[#E2E8F0]/80">
+      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={20}>
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.55, ease: SETTLE_EASE }}
-          className="max-w-2xl mb-12"
+          className="max-w-2xl mb-8 sm:mb-12"
         >
           <h2
             className="font-display font-bold text-[#0A2540] tracking-[-0.025em] leading-[1.15] text-balance"
-            style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.55rem)' }}
+            style={{ fontSize: 'clamp(1.75rem, 3.1vw, 2.55rem)' }}
           >
             Visit Diyvyansh Hospital in Dammaiguda or request an OPD callback.
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +92,7 @@ export function LocationAndBookingSection() {
             whileHover={{ y: -2 }}
             className="lg:col-span-6 flex flex-col justify-between bg-white/95 border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(10,37,64,0.04)]"
           >
-            <div className="relative h-[280px] sm:h-[310px] w-full bg-[#EAF4F2] border-b border-[#E2E8F0]">
+            <div className="relative h-[230px] sm:h-[310px] w-full bg-[#EAF4F2] border-b border-[#E2E8F0]">
               <iframe
                 title="Diyvyansh Hospital Location Map, Dammaiguda, Hyderabad"
                 src={HOSPITAL_INFO.googleMapsEmbedUrl}
@@ -113,7 +113,7 @@ export function LocationAndBookingSection() {
               </motion.a>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
+            <div className="p-5 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
               <div className="space-y-5">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#0066CC] shrink-0 mt-1" />
@@ -167,7 +167,7 @@ export function LocationAndBookingSection() {
 
               <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
                 <span className="text-sm text-[#475569]">
-                  Dammaiguda Road, Nagaram, Hyderabad
+                  Dammaiguda, Keesara Mandal, Medchal-Malkajgiri Dist
                 </span>
                 <a
                   href={HOSPITAL_INFO.googleMapsUrl}
@@ -188,7 +188,7 @@ export function LocationAndBookingSection() {
             viewport={{ once: false, amount: 0.14 }}
             transition={{ duration: 0.55, delay: 0.08, ease: SETTLE_EASE }}
             whileHover={{ y: -2 }}
-            className="lg:col-span-6 bg-white/95 border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_24px_rgba(10,37,64,0.04)]"
+            className="lg:col-span-6 bg-white/95 border border-[#E2E8F0] rounded-2xl p-5 sm:p-8 flex flex-col justify-between shadow-[0_8px_24px_rgba(10,37,64,0.04)]"
           >
             {confirmedRef ? (
               <motion.div

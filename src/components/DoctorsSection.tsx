@@ -13,8 +13,8 @@ export function DoctorsSection({ onSelectDoctor, onOpenBooking }: DoctorsSection
   const leadDoctor = DOCTORS[0];
 
   return (
-    <section id="doctors" className="py-16 lg:py-20 bg-transparent border-y border-[#CBD5E1]/70">
-      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={30}>
+    <section id="doctors" className="py-12 sm:py-16 lg:py-20 bg-transparent border-y border-[#CBD5E1]/70">
+      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={20}>
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -39,7 +39,7 @@ export function DoctorsSection({ onSelectDoctor, onOpenBooking }: DoctorsSection
             whileHover={{ y: -3 }}
             className="lg:col-span-7 bg-white/95 border border-[#CBD5E1] rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 shadow-[0_10px_28px_rgba(10,37,64,0.06)]"
           >
-            <div className="relative overflow-hidden sm:col-span-5 bg-[#EEF6FF] min-h-[260px] sm:min-h-full">
+            <div className="relative overflow-hidden sm:col-span-5 bg-[#EEF6FF] aspect-[4/3] sm:aspect-auto sm:min-h-full">
               <ResilientImage
                 src={leadDoctor.image}
                 alt={leadDoctor.imageAlt || leadDoctor.name}
@@ -50,14 +50,16 @@ export function DoctorsSection({ onSelectDoctor, onOpenBooking }: DoctorsSection
 
             <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-2xl font-bold text-[#0A2540] mb-1">
-                  {leadDoctor.name}
-                </h3>
-                {leadDoctor.qualifications && (
-                  <p className="font-mono text-xs font-semibold tracking-wider text-[#0F766E] mb-1.5">
-                    {leadDoctor.qualifications}
-                  </p>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                  <h3 className="font-display text-2xl font-bold text-[#0A2540]">
+                    {leadDoctor.name}
+                  </h3>
+                  {leadDoctor.qualifications && (
+                    <span className="inline-flex items-center px-2.5 py-1 text-sm font-display font-bold tracking-wide text-[#06182B] bg-[#CCFBF1] border border-[#0F766E]/45 rounded-md shadow-xs">
+                      {leadDoctor.qualifications}
+                    </span>
+                  )}
+                </div>
                 <p className="text-base font-semibold text-[#0066CC] mb-4">
                   {leadDoctor.specialty}
                 </p>
@@ -73,13 +75,13 @@ export function DoctorsSection({ onSelectDoctor, onOpenBooking }: DoctorsSection
                   <span className="tabular-nums">{leadDoctor.opdSchedule}</span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <motion.button
                     type="button"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => onSelectDoctor(leadDoctor)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-sm font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors cursor-pointer"
                   >
                     <Calendar className="w-4 h-4" />
                     <span>Request Consultation</span>
@@ -89,7 +91,7 @@ export function DoctorsSection({ onSelectDoctor, onOpenBooking }: DoctorsSection
                     href={HOSPITAL_INFO.emergencyPhoneHref}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-[#0A2540] bg-white border border-[#CBD5E1] hover:border-[#0066CC] rounded-xl transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-sm font-semibold text-[#0A2540] bg-white border border-[#CBD5E1] hover:border-[#0066CC] rounded-xl transition-colors"
                   >
                     <PhoneCall className="w-4 h-4 text-[#0F766E]" />
                     <span className="tabular-nums">{HOSPITAL_INFO.emergencyPhone}</span>
@@ -147,7 +149,7 @@ export function DoctorsSection({ onSelectDoctor, onOpenBooking }: DoctorsSection
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => onOpenBooking(dept.name)}
-                    className="px-2.5 py-1.5 text-xs font-semibold text-[#0A2540] bg-white hover:bg-[#CCFBF1] border border-[#CBD5E1] hover:border-[#0F766E] rounded-md transition-colors cursor-pointer"
+                    className="px-3 py-2 min-h-[38px] text-xs font-semibold text-[#0A2540] bg-white hover:bg-[#CCFBF1] border border-[#CBD5E1] hover:border-[#0F766E] rounded-lg transition-colors cursor-pointer"
                   >
                     {dept.name}
                   </motion.button>

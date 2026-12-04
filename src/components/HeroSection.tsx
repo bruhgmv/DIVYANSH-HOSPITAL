@@ -29,13 +29,13 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
     <section
       ref={heroRef}
       id="top"
-      className="relative bg-transparent pt-6 pb-12 lg:pt-10 lg:pb-16"
+      className="relative bg-transparent pt-4 pb-10 sm:pt-6 sm:pb-12 lg:pt-10 lg:pb-16"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
           <motion.div
             style={{ y: leftCardY, willChange: 'transform' }}
-            className="lg:col-span-6 flex flex-col justify-between bg-white/88 border border-[#CBD5E1] rounded-2xl p-6 sm:p-8 shadow-[0_12px_32px_rgba(10,37,64,0.06)]"
+            className="lg:col-span-6 flex flex-col justify-between bg-white/88 border border-[#CBD5E1] rounded-2xl p-5 sm:p-8 shadow-[0_12px_32px_rgba(10,37,64,0.06)]"
           >
             <div>
               <motion.h1
@@ -54,10 +54,10 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                 transition={{ duration: 0.55, delay: 0.08, ease: SETTLE_EASE }}
                 className="text-base sm:text-lg text-[#334155] leading-[1.65] max-w-[54ch] mb-7"
               >
-                Diyvyansh Hospital on Dammaiguda Road offers 24-hour emergency pharmacy and
-                laboratory services, laparoscopic &amp; minimal-access surgeries, cardiology (2D
-                Echo / TMT), orthopaedics, pediatrics, gynecology, infertility evaluation, ENT,
-                and all health checkups.
+                Diyvyansh Hospital at Dubai Building Opposite Line, Dammaiguda offers 24-hour
+                emergency pharmacy and laboratory services, laparoscopic &amp; minimal-access
+                surgeries, cardiology (2D Echo / TMT), orthopaedics, pediatrics, gynecology,
+                infertility evaluation, ENT, and all health checkups.
               </motion.p>
 
               <motion.div
@@ -72,7 +72,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.16, ease: SETTLE_EASE }}
                   onClick={() => onOpenBooking()}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] text-base font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] text-base font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]"
                 >
                   <span>Book Appointment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -83,7 +83,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.16, ease: SETTLE_EASE }}
-                  className="inline-flex items-center gap-2.5 px-5 py-3.5 min-h-[48px] text-base font-semibold text-[#0A2540] bg-[#F0FDF9] border border-[#99F6E4] hover:border-[#0F766E] hover:bg-[#CCFBF1] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 min-h-[48px] text-base font-semibold text-[#0A2540] bg-[#F0FDF9] border border-[#99F6E4] hover:border-[#0F766E] hover:bg-[#CCFBF1] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
                 >
                   <PhoneCall className="w-4 h-4 text-[#0F766E]" />
                   <span className="tabular-nums">{HOSPITAL_INFO.emergencyPhone}</span>
@@ -140,7 +140,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               <div className="relative w-full aspect-video overflow-hidden bg-[#06182B] shrink-0">
                 <ResilientImage
                   src="/assets/aistudio/image_483ac52d.png"
-                  alt="Diyvyansh Hospital exterior facade showing hospital, pharmacy, and diagnostics center on Dammaiguda Road, Hyderabad"
+                  alt="Diyvyansh Hospital exterior facade showing hospital, pharmacy, and diagnostics center in Dammaiguda, Hyderabad"
                   fallbackTitle="Diyvyansh Hospital"
                   className="w-full h-full object-contain"
                 />
@@ -181,7 +181,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                     rel="noopener noreferrer"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-white text-[#0A2540] hover:bg-[#CCFBF1] text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-white text-[#0A2540] hover:bg-[#CCFBF1] text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
                   >
                     <MapPin className="w-4 h-4 text-[#0066CC]" />
                     <span>Open in Google Maps</span>

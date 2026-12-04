@@ -61,19 +61,19 @@ export function SpecialtiesSection({ onBookDepartment }: SpecialtiesSectionProps
       : DEPARTMENTS.filter((dept) => dept.category === activeFilter);
 
   return (
-    <section id="specialties" className="py-14 lg:py-20 bg-transparent">
-      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={32}>
+    <section id="specialties" className="py-12 sm:py-16 lg:py-20 bg-transparent">
+      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={22}>
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.55, ease: SETTLE_EASE }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10"
         >
           <div className="max-w-2xl">
             <h2
               className="font-display font-bold text-[#0A2540] tracking-[-0.025em] leading-[1.15] text-balance"
-              style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.55rem)' }}
+              style={{ fontSize: 'clamp(1.75rem, 3.1vw, 2.55rem)' }}
             >
               Specialized departments coordinated under one roof.
             </h2>
@@ -82,7 +82,7 @@ export function SpecialtiesSection({ onBookDepartment }: SpecialtiesSectionProps
           <div
             role="tablist"
             aria-label="Filter clinical departments"
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-white/90 border border-[#CBD5E1] rounded-xl self-start lg:self-auto"
+            className="flex items-center gap-1 p-1.5 bg-white/95 border border-[#CBD5E1] rounded-xl max-w-full overflow-x-auto no-scrollbar self-start lg:self-auto"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -93,7 +93,7 @@ export function SpecialtiesSection({ onBookDepartment }: SpecialtiesSectionProps
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative px-3.5 py-2.5 min-h-[40px] text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive ? 'text-white' : 'text-[#334155] hover:text-[#0A2540]'
                   }`}
                 >
@@ -306,20 +306,20 @@ export function SpecialtiesSection({ onBookDepartment }: SpecialtiesSectionProps
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="fixed inset-0 z-50 bg-[#06182B]/70 flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-[#06182B]/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
               onClick={() => setSelectedDepartment(null)}
             >
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
+                exit={{ opacity: 0, y: 14 }}
                 transition={{ duration: 0.22, ease: SETTLE_EASE }}
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="dept-modal-title"
                 data-lenis-prevent
-                className="w-full max-w-xl bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-xl bg-white border border-[#CBD5E1] rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[88dvh] overflow-y-auto"
               >
                 <div className="p-6 sm:p-8 border-b border-[#E2E8F0] flex items-start justify-between gap-4 bg-[#EEF6FF]">
                   <div>

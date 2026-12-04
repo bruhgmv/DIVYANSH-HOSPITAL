@@ -27,7 +27,7 @@ export function FacilitiesAndInsurance() {
   return (
     <>
       {/* Deep Ocean Navy Clinical Infrastructure Showcase */}
-      <section id="facilities" className="relative z-10 overflow-hidden py-20 lg:py-24 bg-[#0A2540] text-white">
+      <section id="facilities" className="relative z-10 overflow-hidden py-12 sm:py-16 lg:py-24 bg-[#0A2540] text-white">
         {/* Low-opacity animated Blue & Mint lines inside dark showcase */}
         <motion.svg
           aria-hidden="true"
@@ -51,7 +51,7 @@ export function FacilitiesAndInsurance() {
           />
         </motion.svg>
 
-        <ScrollParallaxLayer className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={28}>
+        <ScrollParallaxLayer className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={20}>
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -91,10 +91,10 @@ export function FacilitiesAndInsurance() {
               className="p-6 sm:p-8 rounded-2xl bg-[#102F4F]/95 border border-[#2DD4BF]/35 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8"
             >
               <div className="flex flex-col sm:flex-row sm:items-center gap-6 flex-1">
-                <div className="w-full sm:w-44 md:w-48 aspect-[432/508] rounded-xl overflow-hidden border border-white/20 bg-[#06182B] shrink-0">
+                <div className="w-full max-w-[240px] mx-auto sm:mx-0 sm:w-44 md:w-48 aspect-[432/508] rounded-xl overflow-hidden border border-white/20 bg-[#06182B] shrink-0">
                   <ResilientImage
                     src="/assets/aistudio/image_88e0b377.png"
-                    alt="Multi-story Diyvyansh Hospital building exterior on Dammaiguda Road, Nagaram, Hyderabad"
+                    alt="Multi-story Diyvyansh Hospital building exterior near Dubai Building Opposite Line, Dammaiguda, Hyderabad"
                     fallbackTitle="Diyvyansh Hospital"
                     className="w-full h-full object-cover object-center"
                   />
@@ -118,7 +118,7 @@ export function FacilitiesAndInsurance() {
                   href={HOSPITAL_INFO.emergencyPhoneHref}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center justify-center px-5 py-3 min-h-[44px] rounded-xl bg-[#10B981] hover:bg-[#0D9488] text-[#06182B] hover:text-white font-semibold text-sm transition-colors whitespace-nowrap"
+                  className="w-full lg:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-xl bg-[#10B981] hover:bg-[#0D9488] text-[#06182B] hover:text-white font-semibold text-sm transition-colors whitespace-nowrap"
                 >
                   Call 24/7 Helpline
                 </motion.a>
@@ -200,21 +200,21 @@ export function FacilitiesAndInsurance() {
       </section>
 
       {/* Verified Cashless Insurance Support */}
-      <section id="insurance" className="py-20 lg:py-24 bg-transparent">
-        <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={28}>
+      <section id="insurance" className="py-12 sm:py-16 lg:py-24 bg-transparent">
+        <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={20}>
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.55, ease: SETTLE_EASE }}
             whileHover={{ y: -2 }}
-            className="bg-white/95 border border-[#E2E8F0] rounded-2xl p-6 sm:p-10 shadow-[0_8px_24px_rgba(10,37,64,0.04)]"
+            className="bg-white/95 border border-[#E2E8F0] rounded-2xl p-5 sm:p-10 shadow-[0_8px_24px_rgba(10,37,64,0.04)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <div className="lg:col-span-5">
                 <h2
                   className="font-display font-bold text-[#0A2540] tracking-[-0.025em] leading-[1.15] text-balance mb-4 flex items-start gap-3"
-                  style={{ fontSize: 'clamp(1.75rem, 2.7vw, 2.25rem)' }}
+                  style={{ fontSize: 'clamp(1.65rem, 2.7vw, 2.25rem)' }}
                 >
                   <ShieldCheck className="w-7 h-7 text-[#0F766E] shrink-0 mt-1" />
                   <span>Cashless hospitalization support.</span>
@@ -246,7 +246,7 @@ export function FacilitiesAndInsurance() {
                     type="text"
                     value={insurerQuery}
                     onChange={(e) => setInsurerQuery(e.target.value)}
-                    placeholder="Check listed insurer (Bajaj Allianz, Aditya Birla, Chola MS, Go Digit)"
+                    placeholder="Search insurer (Bajaj, Aditya Birla, Chola MS...)"
                     className="w-full pl-10 pr-4 py-3 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0A2540] placeholder:text-[#475569] focus:outline-none focus:border-[#0066CC] focus:bg-white transition-colors"
                   />
                 </div>

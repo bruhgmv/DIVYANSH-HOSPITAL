@@ -8,7 +8,7 @@ const PRIMARY_ITEMS = [
   'Fully Equipped Operation Theater · Minimal-Access Surgery',
   `OPD Hours: ${HOSPITAL_INFO.opdHours}`,
   'Dr. D. Venugopal, MBBS, MD (Pediatrics & General Practice)',
-  'Dammaiguda Road, Nagaram, Hyderabad 500083',
+  'Dubai Building Opposite Line, Dammaiguda, Hyderabad - 500083',
   `Helpline: ${HOSPITAL_INFO.emergencyPhone}`,
 ];
 

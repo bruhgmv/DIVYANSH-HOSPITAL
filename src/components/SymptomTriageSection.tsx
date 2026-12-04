@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
 import { HOSPITAL_INFO, SYMPTOM_GUIDES } from '../data/hospitalData';
@@ -10,15 +10,25 @@ interface SymptomTriageSectionProps {
 
 export function SymptomTriageSection({ onBookRecommendation }: SymptomTriageSectionProps) {
   const [selectedId, setSelectedId] = useState(SYMPTOM_GUIDES[0].id);
+  const detailCardRef = useRef<HTMLDivElement>(null);
   const activeGuide = SYMPTOM_GUIDES.find((g) => g.id === selectedId) || SYMPTOM_GUIDES[0];
+
+  const handleSelectConcern = (id: string) => {
+    setSelectedId(id);
+    if (window.innerWidth < 1024) {
+      window.setTimeout(() => {
+        detailCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+  };
 
   return (
     <section
       id="care-guide"
       aria-labelledby="triage-heading"
-      className="py-16 lg:py-24 bg-transparent border-y border-[#E2E8F0]/80"
+      className="py-12 sm:py-16 lg:py-24 bg-transparent border-y border-[#E2E8F0]/80"
     >
-      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={28}>
+      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={20}>
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,8 +67,8 @@ export function SymptomTriageSection({ onBookRecommendation }: SymptomTriageSect
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.05, ease: SETTLE_EASE }}
                   whileHover={{ x: 3 }}
-                  onClick={() => setSelectedId(item.id)}
-                  className={`relative w-full text-left py-4 px-5 transition-colors duration-150 cursor-pointer flex items-center justify-between gap-4 ${
+                  onClick={() => handleSelectConcern(item.id)}
+                  className={`relative w-full text-left py-3.5 sm:py-4 px-4 sm:px-5 min-h-[52px] transition-colors duration-150 cursor-pointer flex items-center justify-between gap-4 ${
                     isSelected ? 'text-[#0066CC]' : 'bg-white/95 hover:bg-[#F8FAFC]'
                   }`}
                 >
@@ -90,11 +100,12 @@ export function SymptomTriageSection({ onBookRecommendation }: SymptomTriageSect
           </div>
 
           <motion.div
+            ref={detailCardRef}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.1, ease: SETTLE_EASE }}
-            className="lg:col-span-7 bg-white/95 border border-[#CBD5E1] rounded-2xl p-6 sm:p-8 min-h-[280px] flex flex-col justify-between shadow-[0_8px_24px_rgba(10,37,64,0.04)]"
+            className="lg:col-span-7 bg-white/95 border border-[#CBD5E1] rounded-2xl p-5 sm:p-8 min-h-[260px] flex flex-col justify-between shadow-[0_8px_24px_rgba(10,37,64,0.04)] scroll-mt-20"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -139,13 +150,13 @@ export function SymptomTriageSection({ onBookRecommendation }: SymptomTriageSect
                 </p>
 
                 <div className="pt-2 space-y-4">
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                     <motion.button
                       type="button"
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => onBookRecommendation(activeGuide.recommendedDepartment)}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-sm font-semibold text-white bg-[#0066CC] hover:bg-[#0052A3] rounded-xl transition-colors cursor-pointer"
                     >
                       <span>Request OPD Appointment</span>
                       <ArrowRight className="w-4 h-4" />
@@ -155,7 +166,7 @@ export function SymptomTriageSection({ onBookRecommendation }: SymptomTriageSect
                       href={HOSPITAL_INFO.emergencyPhoneHref}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
-                      className="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] text-sm font-semibold text-[#0A2540] bg-white border border-[#CBD5E1] hover:border-[#0066CC] rounded-xl transition-colors"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-sm font-semibold text-[#0A2540] bg-white border border-[#CBD5E1] hover:border-[#0066CC] rounded-xl transition-colors"
                     >
                       <PhoneCall className="w-4 h-4 text-[#0F766E]" />
                       <span className="tabular-nums">Call {HOSPITAL_INFO.emergencyPhone}</span>

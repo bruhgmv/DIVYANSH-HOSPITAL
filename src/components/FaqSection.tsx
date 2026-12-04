@@ -12,7 +12,7 @@ const FAQ_ITEMS = [
   {
     question: 'Where is Diyvyansh Hospital located in Hyderabad?',
     answer:
-      'Diyvyansh Hospital is located at Door No. 1, MVR Arcade, Venkateshwara Nagar Colony, Dammaiguda Road, Nagaram, Keesara Mandal, Hyderabad, Telangana 500083, near Tarapuri Colony, Balaji Nagar, and Vivek Nagar.',
+      'Diyvyansh Hospital is located at Dubai Building Opposite Line, Dammaiguda, Keesara Mandal, Medchal-Malkajgiri Dist, Hyderabad - 500083.',
   },
   {
     question: 'Which clinical specialties, surgeries, and diagnostics are available?',
@@ -39,9 +39,9 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="py-16 lg:py-20 bg-transparent border-t border-[#CBD5E1]/70"
+      className="py-12 sm:py-16 lg:py-20 bg-transparent border-t border-[#CBD5E1]/70"
     >
-      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={24}>
+      <ScrollParallaxLayer className="max-w-[1200px] mx-auto px-4 sm:px-6" offsetY={18}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -72,7 +72,7 @@ export function FaqSection() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#F0FDF9]/70 transition-colors cursor-pointer"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-5 min-h-[54px] text-left flex items-center justify-between gap-4 hover:bg-[#F0FDF9]/70 transition-colors cursor-pointer"
                   >
                     <span className="font-display text-base sm:text-lg font-bold text-[#0A2540]">
                       {item.question}
@@ -95,7 +95,7 @@ export function FaqSection() {
                         transition={{ duration: 0.22, ease: SETTLE_EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="px-6 pb-5 text-base text-[#334155] leading-relaxed">
+                        <p className="px-4 sm:px-6 pb-4 sm:pb-5 text-sm sm:text-base text-[#334155] leading-relaxed">
                           {item.answer}
                         </p>
                       </motion.div>
