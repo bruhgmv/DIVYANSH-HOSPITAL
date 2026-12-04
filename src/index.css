@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #06182B;
+  --color-navy-900: #0A2540;
+  --color-navy-800: #13385C;
+  --color-cobalt-600: #0066CC;
+  --color-cobalt-700: #0052A3;
+  --color-cobalt-50: #EEF6FF;
+  --color-mint-500: #10B981;
+  --color-mint-600: #0D9488;
+  --color-mint-700: #0F766E;
+  --color-mint-100: #CCFBF1;
+  --color-mint-50: #F0FDF9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: #0A2540;
+    background-color: #EAF3FB;
+    caret-color: #0066CC;
+    scrollbar-color: #94A3B8 #E2E8F0;
+    scrollbar-width: thin;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes clinical-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes clinical-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ecg-flow {
+  0% {
+    stroke-dashoffset: 1200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+.animate-clinical-marquee {
+  animation: clinical-marquee 34s linear infinite;
+}
+
+.animate-clinical-marquee-reverse {
+  animation: clinical-marquee-reverse 42s linear infinite;
+}
+
+.marquee-pause-hover:hover .animate-clinical-marquee,
+.marquee-pause-hover:hover .animate-clinical-marquee-reverse {
+  animation-play-state: paused;
+}
+
+.animate-ecg-flow {
+  stroke-dasharray: 180 60;
+  animation: ecg-flow 7s linear infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0D9488;
+}

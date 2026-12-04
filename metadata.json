@@ -1,0 +1,6 @@
+{
+  "name": "Diyvyansh Hospital",
+  "description": "Multi-specialty medical care, 24/7 emergency services, orthopaedics, pediatrics, maternity, and surgical excellence in Dammaiguda, Hyderabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Diyvyansh Hospital",
+  "short_name": "Diyvyansh Hospital",
+  "description": "Multi-specialty medical care, 24/7 emergency support, and 24-hour pharmacy on Dammaiguda Road, Nagaram, Hyderabad.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAF3FB",
+  "theme_color": "#0066CC",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
